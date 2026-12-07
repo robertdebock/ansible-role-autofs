@@ -69,7 +69,7 @@
         - Reload autofs
       when:
         - (item.state is not defined or (item.state is defined and item.state == "present"))
-        - item.options is defined and ("-hosts" not in item.options and "-null" not in item.options)
+        - (item.options | default([]) | intersect([ "-hosts", "-null" ]) | length == 0)
 
     - name: Cleanup autofs file that should not exist
       ansible.builtin.file:

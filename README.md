@@ -38,6 +38,9 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
               server: ":/mnt"
               options:
                 - "fstype=bind"
+        - mountpoint: /net
+          options:
+            - "-hosts"
         - mountpoint: /do_not_exist
           state: absent
       nis_master_map: auto.master

@@ -13,3 +13,15 @@
         - not autofs_test_bind.stat.exists
       loop:
         - /bind/mnt/mount
+
+    - name: Read the builtin map configuration
+      ansible.builtin.slurp:
+        src: /etc/auto.master.d/00-net.autofs
+      register: autofs_verify_builtin
+
+    - name: Test that the builtin map has no map file
+      ansible.builtin.assert:
+        that:
+          - "'/net -hosts' in autofs_verify_builtin.content | b64decode"
+          - "'/etc/auto.net' not in autofs_verify_builtin.content | b64decode"
+        quiet: true
