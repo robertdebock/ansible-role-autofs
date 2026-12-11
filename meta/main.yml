@@ -21,8 +21,7 @@ galaxy_info:
         - all
     - name: Ubuntu
       versions:
-        - jammy
-        - noble
+        - all
   galaxy_tags:
     - autofs
     - system
